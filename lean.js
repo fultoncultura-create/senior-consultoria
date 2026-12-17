@@ -1,10 +1,5 @@
 const minutes=document.getElementById('minutes');
 const dial=document.querySelector('.setup-dial');
-const rotor=dial.querySelector('#setup-rotor');
-const arc=dial.querySelector('#elapsed-arc');
-const needle=dial.querySelector('#setup-needle');
-const upper=dial.querySelector('#upper-sand');
-const lower=dial.querySelector('#lower-sand');
 const stream=dial.querySelector('#falling-sand');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
 function part(parent,name,attrs){
@@ -13,25 +8,24 @@ function part(parent,name,attrs){
   parent.append(el);
   return el;
 }
-for(let i=0;i<60;i++){
-  part(rotor,'path',{d:'M0 -70v'+(i%5===0?6:2.5),transform:'rotate('+i*6+')'});
-}
-stream.setAttribute("opacity",0);
-const grains=Array.from({length:6},()=>part(stream,'circle',{r:.85}));
-let level=Number(minutes.value)/Number(minutes.max),target=level,animation,lastTime;
+const rows=Array.from({length:12},(_,i)=>{
+  const y=5+i*3.55, x=y*.41-1;
+  return [-y,y].map(height=>part(dial.querySelector('#sand-lines'),'path',{d:`M${-x} ${height}H${x}`}));
+});
+const grains=Array.from({length:4},()=>part(stream,'path',{d:'M0 0v2'}));
+let level=Number(minutes.value)/Number(minutes.max),target=level,animation,lastTime,phase=0;
 function drawDial(t){
-  arc.setAttribute('stroke-dasharray',t+' 1');
-  needle.setAttribute('transform','rotate('+(270*t-135)+')');
-  rotor.setAttribute('transform','rotate('+(-90*t)+')');
-  // A seção da ampulheta se alarga nas pontas. A área acompanha os minutos.
-  const y=30*Math.sqrt(1-t);
-  upper.setAttribute('d',t===1?'':`M-16 ${-y}H16L2 0H-2Z`);
-  lower.setAttribute('d',t===0?'':`M-16 ${y}H16V31H-16Z`);
+  rows.forEach(([upper],i)=>{
+    const amount=Math.max(0,Math.min(1,t*rows.length-i));
+    upper.setAttribute('opacity',1-amount);
+    rows[rows.length-1-i][1].setAttribute('opacity',amount);
+  });
 }
 function moveDial(now){
-  const dt=Math.max(0,now-lastTime);
+  const dt=Math.max(0,Math.min(50,now-lastTime));
   lastTime=now;
-  level+=(target-level)*(1-Math.exp(-dt/80));
+  const direction=Math.sign(target-level);
+  level+=(target-level)*(1-Math.exp(-dt/105));
   if(still.matches||Math.abs(target-level)<.001){
     level=target;
     drawDial(level);
@@ -40,12 +34,12 @@ function moveDial(now){
     return;
   }
   drawDial(level);
-  const direction=target>level?1:-1;
+  phase=(phase+direction*dt*.0008+1)%1;
   stream.setAttribute('opacity',1);
   grains.forEach((dot,i)=>{
-    const phase=(now/380+i/grains.length)%1;
-    dot.setAttribute('cy',30*Math.sqrt(1-level)*(direction>0?phase:1-phase));
-    dot.setAttribute('cx',Math.sin(i*4+phase)*.85);
+    const u=(phase+i/grains.length)%1;
+    dot.setAttribute('transform',`translate(0 ${-45+level*42+u*46})`);
+    dot.setAttribute('opacity',Math.sin(Math.PI*u));
   });
   animation=requestAnimationFrame(moveDial);
 }

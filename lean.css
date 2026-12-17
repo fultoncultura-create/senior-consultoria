@@ -106,7 +106,8 @@ nav a[aria-current]:after{width:100%}
 
 .setup-reading{display:flex;gap:clamp(12px,1.5vw,24px);align-items:center;border-top:1px solid #42597b;margin:16px 0 12px;padding-top:12px}
 .setup-dial{width:clamp(120px,11vw,164px);height:auto;flex:none;margin-left:-8px;stroke-width:1;overflow:visible}
-#elapsed-arc,#setup-needle{filter:drop-shadow(0 0 3px #4687ff99)}
+.setup-dial{fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #296aff)}
+.hourglass-outline{stroke:#599aff;stroke-width:1.6}
 #result{border:none;margin:0;padding:0;font-size:17px;line-height:1.4;max-width:24ch}
 #result strong{display:block;font:700 clamp(36px,3vw,52px)/1.2 Manrope;letter-spacing:-.045em;color:#95baff;margin-bottom:6px}
 #minutes{appearance:none;background:linear-gradient(90deg,#80aaff var(--progress),#385479 var(--progress)) center/100% 5px no-repeat}
