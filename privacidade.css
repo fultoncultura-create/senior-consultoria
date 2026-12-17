@@ -1,0 +1,34 @@
+.policy-head{padding-top:calc(var(--bar-height) + var(--bar-gap))}
+.policy-head .wrap{position:relative;isolation:isolate;padding-block:clamp(54px,5vw,92px)}
+.policy-head h1{min-height:0}
+.policy-head p{max-width:min(52%,510px)}
+.policy-head small{display:block;margin-top:24px;color:#b3c8f7;font:15px Plex}
+.policy-head .mark{width:min(29%,365px);background-image:url(assets/industria/planejar-implementar.webp);background-position:center}
+.reading{display:grid;grid-template-columns:30% 61%;gap:9%;align-items:start}
+aside{position:sticky;top:82px}
+aside .label{margin-bottom:24px}
+aside a{display:flex;align-items:center;gap:16px;padding:15px 8px;border-top:1px solid #dbe2ee;font-size:15px}
+aside span{font:500 14px Plex;color:#536cb6}
+aside a[aria-current],aside a:hover{background:#f1f5ff;color:#293e9c;box-shadow:inset 3px 0 #537cff;padding-left:16px}
+aside a{transition:padding .3s,background .3s}
+.policy-text{min-width:0;overflow-wrap:anywhere}
+.policy-text section{scroll-margin-top:90px}
+.policy-text section+section{margin-top:44px;padding-top:44px;border-top:1px solid #dbe2ee}
+.policy-text h2{font-size:clamp(28px,2.4vw,40px);margin:0 0 22px;text-wrap:initial}
+.policy-text p+p,.policy-text li+li{margin-top:16px}
+.policy-text ul{padding-left:24px;margin-bottom:0}
+.policy-text li{font:400 18px/1.55 Plex;color:#48566b}
+.policy-text li::marker{color:#537cff}
+.policy-text p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.policy-text .btn{margin-top:28px}
+@media(max-width:920px),(max-height:610px){
+ .reading{display:block;max-width:720px}
+ aside{position:static;margin-bottom:50px}
+}
+@media(max-width:680px){
+ .policy-head p{max-width:none}
+ .policy-head .mark{display:none}
+ .policy-head h1{font-size:11vw}
+ .policy-text li{font-size:16px}
+ .policy-head .label{letter-spacing:1px}
+}

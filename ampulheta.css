@@ -1,0 +1,40 @@
+/* A assinatura fica entre o filme e a camada de leitura. */
+.has-film .photos:before{display:none}
+.hero .signature{
+  --trace:#527fff;
+  --tip:#d1eeff;
+  position:absolute;pointer-events:none;inset:0;overflow:hidden;
+  opacity:0;z-index:-1;
+}
+.hero.has-film .signature{opacity:1}
+.signature.red{--trace:#ff343f;--tip:#ffe0ce}
+.signature svg{
+  position:absolute;left:73%;top:48%;height:112%;width:auto;
+  transform:translate(-50%,-50%);overflow:visible;
+  stroke:var(--trace);fill:none;stroke-linejoin:round;stroke-linecap:round;
+}
+.signature path{vector-effect:non-scaling-stroke}
+.signature .beam{stroke-width:3.2}
+.signature .glow{stroke-width:8;opacity:.48;filter:blur(4px)}
+.signature .tip{stroke-width:2;stroke:var(--tip)}
+.signature .edge{stroke-width:2.8;opacity:1}
+@media(max-width:990px){.signature svg{left:78%}}
+@media(max-width:680px){
+ .hero .signature{height:54%;mask-image:linear-gradient(black 58%,transparent 98%)}
+ .signature svg{left:53%;top:43%;height:94%}
+ .signature .beam{stroke-width:2.3}
+ .signature .tip{stroke-width:1.3}
+}
+@media(prefers-reduced-motion:reduce){.hero .signature{display:none}}
+
+.signature .tracks{inset:0;transform:none;width:100%;height:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent 33%,black 44%)}
+.signature .hourglass{filter:drop-shadow(0 0 1px #102c6499)}
+.signature .edge{stroke-width:clamp(1.7px,.18vw,3px)}
+.signature .tracks .glow{stroke-width:6;opacity:.36}
+.signature .tracks .beam{stroke-width:2.6}
+@media(max-width:680px){
+ .hero .signature{height:clamp(220px,69vw,355px);mask-image:none}
+ .signature .tracks{mask-image:linear-gradient(black 70%,transparent)}
+ .signature .tracks .beam{stroke-width:2}
+}
+

@@ -1,0 +1,15 @@
+#film{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:63% 50%;opacity:0;transition:opacity .55s}
+.has-film #film{opacity:1}
+.has-film .photos img{opacity:0;animation:none}
+.has-film .photos:after{background:linear-gradient(90deg,#071831f7,#071831d9 29%,#07183175 55%,#07183110 85%),linear-gradient(transparent 64%,#031126b8)}
+.has-film .shutter{display:none}
+#playback{transform:none}
+#playback[hidden]{display:none}
+#playback svg{stroke-width:2.5}
+.arrows button[aria-label="Anterior"]{transform:rotate(180deg)}
+@media(min-width:681px) and (max-width:790px){.chapters button{min-width:115px;font-size:12px}.control .arrows{gap:6px}}
+@media(max-width:680px){
+ #film{height:54%;object-position:64% center}
+ .has-film .photos:after{background:linear-gradient(transparent 12%,#08193355 24%,#081933 51%)}
+}
+@media(prefers-reduced-motion:reduce){#film{transition:none}}

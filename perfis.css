@@ -1,0 +1,83 @@
+.directory{display:grid;grid-template-columns:repeat(5,1fr);padding:28px 0;scroll-margin-top:70px}
+.directory a{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(14px,1.08vw,17px);padding:6px 12px;text-wrap:balance}
+.directory a+a{border-left:1px solid #d4dced}
+.directory svg{flex:none;width:16px;color:#4366cf;transition:translate .3s}
+.directory a:hover,.profile .link:hover{color:#4163ca}
+.directory a:hover svg{translate:0 4px}
+.crop{position:relative;display:block;overflow:hidden;aspect-ratio:1;background:#dbe4f2}
+.directory .crop{width:clamp(42px,4vw,64px);flex:none;border-radius:50%}
+.crop img{width:100%;height:100%;object-fit:cover}
+.directory img{transform:scale(1.72);transform-origin:50% 18%}
+.crop img[src$="/edilson.webp"]{background:#94b8eb}
+.profile{scroll-margin-top:55px}
+.profile .wrap{display:grid;grid-template-columns:40% 50%;gap:10%;align-items:center;padding-block:clamp(56px,6vw,100px)}
+.profile:not(.light) .wrap{grid-template-columns:50% 40%}
+.profile:not(.light) .portrait{order:1}
+.portrait{border-radius:6px;width:100%}
+.portrait small{position:absolute;top:16px;left:16px;background:#081933ba;color:white;padding:5px 10px;border-radius:4px;font:12px Plex}
+.profile h2{margin-bottom:8px}
+.role{display:block;color:#526387;font:16px Plex;margin-bottom:24px}
+.profile details{margin-top:26px;border-bottom:1px solid #8692ae66}
+.profile summary{font-size:17px;padding:13px 0}
+.profile details p{font-size:16px}
+.profile .actions{justify-content:space-between}
+.profile .link{gap:8px;color:var(--blue)}
+.back{rotate:-90deg}
+#contato .btn{background:white;color:var(--ink)}
+@media(min-width:1001px){
+ .splash h1{font-size:min(4.55vw,78px,8.7svh)}
+ .factory img{object-position:center}
+}
+@media(max-width:1150px){
+ .directory a{gap:8px;padding-inline:8px}
+ .directory svg{display:none}
+ .profile .wrap,.profile:not(.light) .wrap{gap:6%;grid-template-columns:42% 52%}
+ .profile:not(.light) .wrap{grid-template-columns:52% 42%}
+}
+@media(max-width:900px){
+ .directory a{flex-direction:column;text-align:center}
+ .profile .wrap,.profile:not(.light) .wrap{grid-template-columns:1fr;gap:32px;max-width:540px}
+ .profile:not(.light) .portrait{order:0}
+}
+@media(max-width:600px){
+ .directory{grid-template-columns:1fr;padding:14px 0}
+ .directory a{flex-direction:row;justify-content:start;gap:16px;font-size:16px;padding:10px 0}
+ .directory a+a{border:0;border-top:1px solid #d4dced}
+ .directory svg{display:block;margin-left:auto}
+ .profile .actions{gap:18px}
+ .profile .link{font-size:13px;gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .portrait img{animation:approach linear both;animation-timeline:view();animation-range:entry 0% cover 65%}
+  @keyframes approach{from{transform:scale(1.04)}}
+ }
+}
+@media(min-width:1001px){
+ .opening .factory{top:calc(var(--bar-gap) + var(--bar-height) - 12px)}
+ .opening .factory img{object-position:center 20%}
+ .opening .guide{transform:none}
+}
+.profile:not(.light) .portrait{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,13% 50%)}
+
+/* Os retratos quadrados permanecem alinhados durante a troca de cena. */
+.profile .workplace img{transform:none}
+@media (hover:hover) and (pointer:fine){
+ #jose-roberto .workplace{--scene:url("assets/socio-1.webp");--point:5%}
+ #marcio .workplace{--scene:url("assets/socio-2.webp");--point:0%}
+ #luciano .workplace{--scene:url("assets/industria/v2/24-consultores-luciano.webp");--point:62%}
+ #joao-guilherme .workplace{--scene:url("assets/industria/v2/25-consultores-joao.webp");--point:50%}
+ #edilson .workplace{--scene:url("assets/industria/v2/26-consultores-edilson.webp");--point:49%}
+ .workplace::after{
+  content:"";position:absolute;inset:-5%;pointer-events:none;
+  background:var(--scene) var(--point) center/cover no-repeat;
+  opacity:0;filter:blur(3px);transform:scale(1);
+  transition:opacity .48s ease,transform 1.25s cubic-bezier(.22,.61,.36,1);
+ }
+ .workplace small{z-index:1}
+ .workplace:hover::after{opacity:1;transform:scale(1.14)}
+}
+@media (prefers-reduced-motion:reduce){
+ .workplace:hover::after{transform:none}
+ .workplace::after{transition:none}
+}
